@@ -3,36 +3,59 @@
    ========================================================================== */
 
 :root {
-  --bg-deep: #07090e;
-  --bg-surface: #0d121c;
-  --bg-card: rgba(18, 24, 38, 0.78);
-  --bg-card-hover: rgba(26, 34, 52, 0.88);
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-highlight: rgba(255, 255, 255, 0.16);
+  /* Revolut Design System Tokens (DESIGN.md) */
+  --rev-primary: #494fdf;
+  --rev-primary-bright: #4f55f1;
+  --rev-primary-deep: #3a40c4;
+  --rev-on-primary: #ffffff;
+  --rev-canvas-dark: #000000;
+  --rev-surface-deep: #0a0a0a;
+  --rev-surface-elevated: #16181a;
+  --rev-canvas-light: #ffffff;
+  --rev-surface-soft: #f4f4f4;
+  --rev-hairline-dark: rgba(255, 255, 255, 0.12);
+  --rev-divider-soft: rgba(255, 255, 255, 0.06);
+  --rev-ink: #191c1f;
+  --rev-stone: #8d969e;
+  --rev-faint: #c9c9cd;
+  --rev-on-dark: #ffffff;
+  --rev-on-dark-mute: rgba(255, 255, 255, 0.72);
+  --rev-teal: #00a87e;
+  --rev-light-blue: #007bc2;
+  --rev-warning: #ec7e00;
+  --rev-danger: #e23b4a;
+  --rev-pink: #e61e49;
 
-  --accent-cyan: #38bdf8;
-  --accent-blue: #2563eb;
-  --accent-violet: #8b5cf6;
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.25);
-  --accent-rose: #f43f5e;
-  --accent-rose-glow: rgba(244, 63, 94, 0.25);
-  --accent-amber: #f59e0b;
+  --bg-deep: var(--rev-canvas-dark);
+  --bg-surface: var(--rev-surface-elevated);
+  --bg-card: var(--rev-surface-elevated);
+  --bg-card-hover: #1f2226;
+  --border-subtle: var(--rev-hairline-dark);
+  --border-highlight: rgba(255, 255, 255, 0.24);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --accent-cyan: var(--rev-light-blue);
+  --accent-blue: var(--rev-primary);
+  --accent-violet: var(--rev-primary);
+  --accent-emerald: var(--rev-teal);
+  --accent-emerald-glow: rgba(0, 168, 126, 0.18);
+  --accent-rose: var(--rev-danger);
+  --accent-rose-glow: rgba(226, 59, 74, 0.18);
+  --accent-amber: var(--rev-warning);
+
+  --text-primary: var(--rev-on-dark);
+  --text-secondary: var(--rev-on-dark-mute);
+  --text-muted: var(--rev-stone);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
   --radius-full: 9999px;
 
-  --shadow-hud: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
-  --glass-blur: blur(20px);
+  --shadow-hud: none;
+  --glass-blur: none;
 }
 
 * {
@@ -3456,78 +3479,202 @@ body.theme-obsidian {
 }
 
 /* ==========================================================================
-   V3 INSTITUTIONAL PRO DESIGN SYSTEM (LIGHTWEIGHT & RESPONSIVE)
+   REVOLUT DESIGN SYSTEM (applied from DESIGN.md)
+   Two-step dark ladder (#000000 canvas / #16181a elevated), #494fdf brand
+   stamp, white-pill primary CTAs, pill controls (9999px), zero drop shadows.
    ========================================================================== */
 body.theme-obsidian {
-  background: #080a0f;
+  background: var(--rev-canvas-dark);
   background-image: none;
+  color: var(--rev-on-dark);
+  font-family: var(--font-sans);
+  letter-spacing: 0.015em;
 }
 
+/* Header & Brand */
 .app-header {
-  height: 46px;
-  background: #0c0f16;
+  min-height: 48px;
+  height: auto;
+  background: var(--rev-canvas-dark);
   backdrop-filter: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 0 12px;
+  border-bottom: 1px solid var(--rev-hairline-dark);
+  padding: 4px 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+
+.header-left,
+.header-right {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.header-right .hud-stat {
+  padding: 3px 8px;
+}
+
+.header-right .trader-rank-hud {
+  padding: 2px 8px;
+  height: auto;
+}
+
+.header-right .btn-icon-only,
+.header-right .btn-micro-chart,
+.header-right .btn-auth-trigger {
+  padding: 4px 10px;
+  font-size: 11px;
 }
 
 .brand-logo {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--rev-primary);
+  color: var(--rev-on-primary);
+  box-shadow: none;
 }
 
 .brand-title {
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--rev-on-dark);
 }
 
 .brand-badge {
-  font-size: 9px;
-  padding: 2px 5px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  color: var(--rev-on-dark-mute);
 }
 
+/* Segmented Controls, Pills, Badges */
+.segmented-control,
+.tf-selector {
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  border-radius: var(--radius-full);
+  padding: 2px;
+}
+
+.segment-btn,
+.tf-btn,
+.pf-chip,
+.pf-preset-chip,
+.btn-pf-action,
+.btn-pf-ghost,
+.btn-micro-chart,
+.tool-btn,
+.indicator-btn,
+.lvl-btn {
+  border-radius: var(--radius-full) !important;
+  box-shadow: none !important;
+  font-weight: 600;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.segment-btn.active,
+.tf-btn.active,
+.pf-chip.active,
+.pf-preset-chip.active {
+  background: var(--rev-canvas-light) !important;
+  color: var(--rev-canvas-dark) !important;
+  border-color: var(--rev-canvas-light) !important;
+}
+
+/* Prop Firm HUD Bar */
 .propfirm-hud-bar {
-  background: #0d1118;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--rev-canvas-dark);
+  border-bottom: 1px solid var(--rev-hairline-dark);
   box-shadow: none;
   padding: 5px 12px;
   gap: 8px;
 }
 
 .propfirm-hud-bar.funded-active {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), #0d1118 45%);
-  border-bottom-color: rgba(16, 185, 129, 0.25);
+  background: var(--rev-canvas-dark);
+  border-bottom-color: var(--rev-teal);
 }
 
-.pf-metric-card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  padding: 4px 9px;
+.pf-phase-badge {
+  border-radius: var(--radius-full);
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  color: var(--rev-on-dark);
 }
 
-.btn-pf-action,
-.btn-pf-ghost,
-.tool-btn,
-.indicator-btn,
-.tf-btn,
-.lvl-btn {
-  box-shadow: none !important;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+.pf-phase-badge.funded {
+  background: rgba(0, 168, 126, 0.16);
+  border-color: var(--rev-teal);
+  color: var(--rev-teal);
+}
+
+.pf-phase-badge.failed {
+  background: rgba(226, 59, 74, 0.16);
+  border-color: var(--rev-danger);
+  color: var(--rev-danger);
+}
+
+.pf-metric-card,
+.pf-account-tag {
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  border-radius: var(--radius-md);
+  padding: 4px 10px;
+  box-shadow: none;
+}
+
+.pf-progress-track {
+  background: var(--rev-canvas-dark);
+  border-radius: var(--radius-full);
+}
+
+.pf-progress-bar {
+  background: var(--rev-primary);
+  border-radius: var(--radius-full);
+}
+
+.propfirm-hud-bar.funded-active .pf-progress-bar {
+  background: var(--rev-teal);
+}
+
+.btn-pf-action {
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  color: var(--rev-on-dark);
+  padding: 6px 14px;
+}
+
+.btn-pf-action:hover {
+  background: #232629;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn-pf-action.payout-ready {
+  background: var(--rev-canvas-light) !important;
+  border-color: var(--rev-canvas-light) !important;
+  color: var(--rev-canvas-dark) !important;
+}
+
+.btn-pf-ghost {
+  background: transparent;
+  border: 1px solid var(--rev-hairline-dark);
+  color: var(--rev-on-dark-mute);
+  padding: 6px 14px;
 }
 
 /* Streamlined single-line ticker bar (KLineChart shows live OHLCV on canvas) */
 .chart-ticker-bar {
-  min-height: 36px;
-  padding: 4px 12px;
-  background: #0b0e14;
+  min-height: 40px;
+  padding: 6px 16px;
+  background: var(--rev-canvas-dark);
   backdrop-filter: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  gap: 8px;
+  border-bottom: 1px solid var(--rev-hairline-dark);
+  gap: 10px;
 }
 
 .ticker-desc,
@@ -3536,28 +3683,119 @@ body.theme-obsidian {
 }
 
 .chart-pro-ribbon {
-  padding: 4px 12px;
-  background: #0a0d13;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 16px;
+  background: var(--rev-canvas-dark);
+  border-bottom: 1px solid var(--rev-divider-soft);
   gap: 8px;
 }
 
+.chart-stage {
+  background: var(--rev-canvas-dark);
+}
+
 .replay-deck {
-  padding: 6px 12px;
-  background: #0c0f16;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 16px;
+  background: var(--rev-canvas-dark);
+  border-top: 1px solid var(--rev-hairline-dark);
 }
 
 .terminal-stage {
-  background: #0c0f16;
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--rev-canvas-dark);
+  border-left: 1px solid var(--rev-hairline-dark);
+}
+
+.terminal-card,
+.order-ticket,
+.position-card,
+.journal-card,
+.pf-autopsy-box,
+.pf-payout-stat,
+.pf-compliance-box {
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+/* Revolut Primary CTA: White Pill on Black */
+.btn-primary,
+.btn-play-main,
+#btn-new-day {
+  background: var(--rev-canvas-light) !important;
+  color: var(--rev-canvas-dark) !important;
+  border: 1px solid var(--rev-canvas-light) !important;
+  border-radius: var(--radius-full) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.btn-primary:hover,
+.btn-play-main:hover,
+#btn-new-day:hover {
+  background: var(--rev-faint) !important;
+  border-color: var(--rev-faint) !important;
+}
+
+.btn-secondary {
+  background: var(--rev-surface-elevated) !important;
+  color: var(--rev-on-dark) !important;
+  border: 1px solid var(--rev-hairline-dark) !important;
+  border-radius: var(--radius-full) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.btn-secondary:hover {
+  background: #232629 !important;
+}
+
+/* Inputs & Selects */
+.cyber-input,
+.cyber-select {
+  background: var(--rev-surface-elevated);
+  border: 1px solid var(--rev-hairline-dark);
+  border-radius: var(--radius-md);
+  color: var(--rev-on-dark);
+}
+
+.cyber-input:focus,
+.cyber-select:focus {
+  border-color: var(--rev-primary);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Modals (Elevated Surface, Zero Drop Shadow, Rounded 20px) */
+.cyber-modal-overlay {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: none;
 }
 
 .cyber-modal {
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #10141e;
+  box-shadow: none !important;
+  border: 1px solid var(--rev-hairline-dark);
+  border-radius: var(--radius-lg);
+  background: var(--rev-surface-elevated);
   backdrop-filter: none;
+}
+
+.modal-title {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* Semantic Text & Status Colors */
+.glow-green,
+.pnl-positive {
+  color: var(--rev-teal) !important;
+  text-shadow: none !important;
+}
+
+.glow-red,
+.pnl-negative {
+  color: var(--rev-danger) !important;
+  text-shadow: none !important;
 }
 
 /* Responsive Terminal Layout */
@@ -3578,12 +3816,12 @@ body.theme-obsidian {
     width: 100% !important;
     max-width: 100% !important;
     border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--rev-hairline-dark);
   }
   .app-header {
     height: auto;
     flex-wrap: wrap;
-    padding: 6px 12px;
+    padding: 8px 16px;
   }
 }
 
@@ -3594,10 +3832,4 @@ body.theme-obsidian {
   .profile-stats-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-.btn-pf-action.payout-ready {
-  background: rgba(16, 185, 129, 0.16) !important;
-  border-color: rgba(16, 185, 129, 0.7) !important;
-  color: #34d399 !important;
 }
